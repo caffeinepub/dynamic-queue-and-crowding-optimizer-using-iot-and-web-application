@@ -1,0 +1,72 @@
+{
+  "kind": "build_request",
+  "title": "Add automated contact import to phone",
+  "projectName": "Queue Monitor",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Add backend function to automatically populate phone contacts with sample data instead of requiring manual entry",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "i want to add people in phone not manually"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides a function to generate and store multiple contact entries automatically",
+        "Contact data includes realistic sample names and phone numbers",
+        "Function can be called from the frontend to populate contacts on demand"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add frontend button or interface element to trigger automated contact import",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "i want people in phone not manually"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI includes a clearly labeled button or control to import contacts automatically",
+        "Button triggers the backend function to populate contacts",
+        "User receives feedback when the import completes successfully"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Display imported contacts in the phone interface after automated population",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Imported contacts appear in the phone's contact list",
+        "Contact list updates automatically after import completes",
+        "Each contact displays with proper formatting"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use single-actor architecture with all logic in backend/main.mo",
+    "Follow existing sensor data patterns for contact storage structure"
+  ],
+  "nonGoals": [
+    "Real external API integration for contact syncing",
+    "User authentication for contact management",
+    "Contact editing or deletion functionality"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

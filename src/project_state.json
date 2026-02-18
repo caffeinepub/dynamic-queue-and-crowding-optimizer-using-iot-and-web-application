@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Phone contacts management application",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-add-frontend-button-or-interface-element-to-trigger-automated-contact-import",
+      "title": "Add frontend button or interface element to trigger automated contact import",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-imported-contacts-in-the-phone-interface-after-automated-population",
+      "title": "Display imported contacts in the phone interface after automated population",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Automated contact import/sync for phone contacts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add backend function to automatically populate phone contacts with sample data instead of requiring manual entry",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Queue Monitor",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add automated contact import to phone",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Add frontend button to trigger automated contact import",
+      "acceptanceCriteria": [
+        "UI includes a clearly labeled button or control to import contacts automatically",
+        "Button triggers the backend function to populate contacts",
+        "User receives feedback when the import completes successfully"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/phone/PhonePage.tsx",
+          "operation": "create",
+          "description": "Create phone interface page component with an 'Import Contacts' button that calls the populateSampleContacts backend capability and displays success feedback using toast notifications"
+        },
+        {
+          "path": "frontend/src/features/phone/hooks/useContacts.ts",
+          "operation": "create",
+          "description": "Create React Query hook that fetches contacts and provides a mutation function to trigger populateSampleContacts from the backend actor"
+        },
+        {
+          "path": "frontend/src/features/phone/services/contactsApi.ts",
+          "operation": "create",
+          "description": "Create API service functions for calling populateSampleContacts backend capability"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routing to include PhonePage and navigation link to access the phone interface from the main app"
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Display imported contacts in the phone interface after automated population",
+      "acceptanceCriteria": [
+        "Imported contacts appear in the phone's contact list",
+        "Contact list updates automatically after import completes",
+        "Each contact displays with proper formatting"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/phone/components/ContactList.tsx",
+          "operation": "create",
+          "description": "Create component that displays a list of contacts with proper formatting showing fullName, phoneNumber, and isFavorite status, automatically updating when contact data changes"
+        },
+        {
+          "path": "frontend/src/features/phone/components/ContactCard.tsx",
+          "operation": "create",
+          "description": "Create reusable card component to display individual contact information with name, phone number, and favorite indicator icon"
+        },
+        {
+          "path": "frontend/src/features/phone/PhonePage.tsx",
+          "operation": "modify",
+          "description": "Integrate ContactList component to render imported contacts below the import button, showing loading and empty states appropriately"
+        }
+      ]
+    }
+  ]
+}
