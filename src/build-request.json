@@ -1,69 +1,84 @@
 {
   "kind": "build_request",
-  "title": "Add automated contact import to phone",
-  "projectName": "Queue Monitor",
-  "priority": "normal",
+  "title": "Fix blank page issue - no content displaying",
+  "priority": "high",
   "requirements": [
     {
       "id": "REQ-1",
-      "text": "Add backend function to automatically populate phone contacts with sample data instead of requiring manual entry",
-      "target": "backend",
+      "text": "Investigate and fix the blank page issue where no text or content is visible to users. Check for rendering errors, missing data, console errors, or styling issues that prevent content from displaying.",
+      "target": "both",
       "source": {
         "messageIds": [
-          "msg-last"
+          "msg-6"
         ],
         "quotes": [
-          "i want to add people in phone not manually"
+          "it show blank page no text"
         ]
       },
       "acceptanceCriteria": [
-        "Backend provides a function to generate and store multiple contact entries automatically",
-        "Contact data includes realistic sample names and phone numbers",
-        "Function can be called from the frontend to populate contacts on demand"
+        "Application displays expected content on all pages (Dashboard and Phone)",
+        "No blank pages are shown to users",
+        "Console contains no critical rendering errors",
+        "All text and UI elements are visible"
       ]
     },
     {
       "id": "REQ-2",
-      "text": "Add frontend button or interface element to trigger automated contact import",
+      "text": "Ensure the Dashboard page displays the IoT sensor metrics, location cards, and data table correctly with visible text labels and values.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-last"
-        ],
-        "quotes": [
-          "i want people in phone not manually"
+          "msg-6"
         ]
       },
       "acceptanceCriteria": [
-        "UI includes a clearly labeled button or control to import contacts automatically",
-        "Button triggers the backend function to populate contacts",
-        "User receives feedback when the import completes successfully"
+        "Dashboard header and title are visible",
+        "Metric cards show 'Total Locations', 'Total People Waiting', and 'Most Crowded' labels with values",
+        "Location cards display location names, queue counts, crowd status badges, and timestamps",
+        "Data table renders with visible column headers and row data"
       ]
     },
     {
       "id": "REQ-3",
-      "text": "Display imported contacts in the phone interface after automated population",
+      "text": "Verify the Phone page displays the contact list with visible contact names, phone numbers, and all UI elements after importing sample contacts.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-last"
+          "msg-6"
         ]
       },
       "acceptanceCriteria": [
-        "Imported contacts appear in the phone's contact list",
-        "Contact list updates automatically after import completes",
-        "Each contact displays with proper formatting"
+        "Phone page header and 'Import Contacts' button are visible",
+        "Contact cards show avatar, name, and phone number text",
+        "Empty state message displays when no contacts exist",
+        "All text is readable with proper contrast"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Check for any CSS issues that might be hiding text, such as text color matching background color, zero opacity, or incorrect z-index layering.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Text colors have sufficient contrast against backgrounds in both light and dark modes",
+        "No elements have opacity: 0 or display: none unintentionally",
+        "Text is not positioned off-screen or hidden behind other elements"
       ]
     }
   ],
   "constraints": [
-    "Use single-actor architecture with all logic in backend/main.mo",
-    "Follow existing sensor data patterns for contact storage structure"
+    "Maintain existing IoT sensor monitoring functionality",
+    "Preserve Internet Identity authentication flow",
+    "Do not modify the backend data structures or API contracts"
   ],
   "nonGoals": [
-    "Real external API integration for contact syncing",
-    "User authentication for contact management",
-    "Contact editing or deletion functionality"
+    "Adding new features or pages",
+    "Changing the application's color scheme or design system",
+    "Modifying ESP32 integration code"
   ],
   "imageRequirements": {
     "required": [],

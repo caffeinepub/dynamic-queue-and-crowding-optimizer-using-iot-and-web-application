@@ -1,12 +1,13 @@
 # Specification
 
 ## Summary
-**Goal:** Add automated contact import functionality to populate the phone with sample contacts without manual entry.
+**Goal:** Fix blank page issue preventing content from displaying in the IoT sensor monitoring application.
 
 **Planned changes:**
-- Add backend function to automatically generate and store multiple contact entries with sample data
-- Add frontend button to trigger automated contact import
-- Display imported contacts in the phone interface after population completes
-- Provide user feedback when import is successful
+- Investigate and resolve rendering errors causing blank pages
+- Fix CSS issues that may be hiding text (color contrast, opacity, z-index)
+- Ensure Dashboard page displays sensor metrics, location cards, and data table with visible text
+- Verify Phone page shows contact list with visible names and phone numbers
+- Check for console errors and styling problems preventing content visibility
 
-**User-visible outcome:** Users can click a button to automatically populate their phone with sample contacts instead of entering them manually. The contacts will appear in the phone's contact list after import.
+**User-visible outcome:** All pages display their intended content correctly. Dashboard shows IoT sensor data, metrics, and location information. Phone page displays the contact list with readable text. No more blank pages.

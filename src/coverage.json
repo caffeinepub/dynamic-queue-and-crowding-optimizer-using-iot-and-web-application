@@ -1,72 +1,70 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-18T16:07:34.265Z",
+  "generatedAt": "2026-02-18T16:13:53.406Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 3,
-    "implemented": 2,
+    "total": 4,
+    "implemented": 1,
     "items": [
       {
         "id": "REQ-1",
-        "summary": "Add backend function to automatically populate phone contacts with sample data instead of requiring manual entry",
-        "status": "unknown",
-        "plannedFiles": [],
-        "matchedFiles": []
+        "summary": "Investigate and fix the blank page issue where no text or content is visible to users. Check for rendering errors, missing data, console errors, or styling issues that prevent content from displaying.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/main.tsx",
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/index.html"
+        ]
       },
       {
         "id": "REQ-2",
-        "summary": "Add frontend button or interface element to trigger automated contact import",
-        "status": "implemented",
+        "summary": "Ensure the Dashboard page displays the IoT sensor metrics, location cards, and data table correctly with visible text labels and values.",
+        "status": "missing",
         "plannedFiles": [
-          "frontend/src/features/phone/PhonePage.tsx",
-          "frontend/src/features/phone/hooks/useContacts.ts",
-          "frontend/src/features/phone/services/contactsApi.ts",
-          "frontend/src/App.tsx"
+          "frontend/src/features/dashboard/DashboardPage.tsx",
+          "frontend/src/features/dashboard/components/CrowdStatusBadge.tsx",
+          "frontend/src/features/dashboard/hooks/useSensors.ts"
         ],
-        "matchedFiles": [
-          "frontend/src/features/phone/PhonePage.tsx",
-          "frontend/src/features/phone/hooks/useContacts.ts",
-          "frontend/src/features/phone/services/contactsApi.ts",
-          "frontend/src/App.tsx"
-        ]
+        "matchedFiles": []
       },
       {
         "id": "REQ-3",
-        "summary": "Display imported contacts in the phone interface after automated population",
-        "status": "implemented",
+        "summary": "Verify the Phone page displays the contact list with visible contact names, phone numbers, and all UI elements after importing sample contacts.",
+        "status": "missing",
         "plannedFiles": [
-          "frontend/src/features/phone/components/ContactList.tsx",
+          "frontend/src/features/phone/PhonePage.tsx",
           "frontend/src/features/phone/components/ContactCard.tsx",
-          "frontend/src/features/phone/PhonePage.tsx"
+          "frontend/src/features/phone/components/ContactList.tsx"
         ],
-        "matchedFiles": [
-          "frontend/src/features/phone/components/ContactList.tsx",
-          "frontend/src/features/phone/components/ContactCard.tsx",
-          "frontend/src/features/phone/PhonePage.tsx"
-        ]
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Check for any CSS issues that might be hiding text, such as text color matching background color, zero opacity, or incorrect z-index layering.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ],
+        "matchedFiles": []
       }
     ]
   },
   "changedFiles": [
-    "backend/main.mo",
     "build-request.json",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
+    "frontend/index.html",
     "frontend/src/App.tsx",
-    "frontend/src/backend.d.ts",
-    "frontend/src/backend.ts",
-    "frontend/src/declarations/backend.did.d.ts",
-    "frontend/src/declarations/backend.did.js",
-    "frontend/src/features/phone/PhonePage.tsx",
-    "frontend/src/features/phone/components/ContactCard.tsx",
-    "frontend/src/features/phone/components/ContactList.tsx",
-    "frontend/src/features/phone/hooks/useContacts.ts",
-    "frontend/src/features/phone/services/contactsApi.ts",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

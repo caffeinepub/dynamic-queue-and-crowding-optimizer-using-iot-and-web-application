@@ -1,5 +1,5 @@
 {
-  "frontend/src/App.tsx": "Main application component with TanStack Router setup for Dashboard and Phone pages, including navigation bar and QueryClient provider.",
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup using Outlet component to properly render Dashboard and Phone page routes with navigation bar and QueryClient provider.",
   "frontend/src/features/dashboard/DashboardPage.tsx": "Main dashboard page with metrics cards, ESP32 setup help panel, sensor simulator toggle, live sensor table with auto-refresh, and professional IoT-themed layout.",
   "frontend/src/features/dashboard/components/CrowdStatusBadge.tsx": "Reusable badge component that displays crowd status with color-coded styling and icons (green/yellow/red for low/medium/high).",
   "frontend/src/features/dashboard/hooks/useSensors.ts": "React Query hook that fetches all sensors from the backend with 5-second polling interval.",
@@ -9,7 +9,7 @@
   "frontend/src/features/simulator/SensorSimulatorPanel.tsx": "Interactive simulator UI with mobile-optimized quick-action buttons (+1, +5, reset) featuring large touch targets (h-14, 44px+), responsive grid layout, and separated auto-simulation controls with enhanced spacing and accessibility for touch devices.",
   "frontend/src/features/simulator/hooks/useSensorSimulation.ts": "Hook managing simulation state, interval scheduling, batch sensor updates, and new quick-action methods (handleIncrement, handleReset) with processing state tracking and proper query invalidation.",
   "frontend/src/features/simulator/services/simulatorApi.ts": "Service layer for backend sensor operations including updateSensor, incrementSensorCount (fetches current count and adds delta), and resetSensorCount (sets to 0) with error handling.",
-  "frontend/src/index.css": "Global styles with IoT-themed blue/cyan OKLCH color palette for light and dark modes.",
+  "frontend/src/index.css": "Global styles with IoT-themed blue/cyan OKLCH color palette for light and dark modes with proper contrast ratios.",
   "frontend/tailwind.config.js": "Tailwind configuration with extended theme including custom shadows, fonts, and IoT color scheme.",
   "frontend/README.md": "Comprehensive documentation including project overview, setup instructions, dashboard usage, complete ESP32 integration guide with hardware requirements, wiring diagrams, configuration steps, HTTP API reference, troubleshooting tips, and architecture overview.",
   "frontend/docs/esp32/dual_ir_entry_exit_counter.ino": "Complete Arduino sketch for ESP32 with dual IR sensors implementing entry/exit detection with debounce, WiFi connectivity, HTTP POST updates to backend canister, and detailed configuration comments.",
@@ -18,5 +18,7 @@
   "frontend/src/features/phone/components/ContactList.tsx": "Component that displays a sorted list of contacts (favorites first, then alphabetically) using ContactCard components.",
   "frontend/src/features/phone/components/ContactCard.tsx": "Reusable card component displaying individual contact information with avatar initials, formatted phone number, and favorite star indicator.",
   "frontend/src/features/phone/hooks/useContacts.ts": "React Query hook managing contact data fetching and import mutation with automatic cache updates.",
-  "frontend/src/features/phone/services/contactsApi.ts": "Service layer function for calling the populateSampleContacts backend method with error handling."
+  "frontend/src/features/phone/services/contactsApi.ts": "Service layer function for calling the populateSampleContacts backend method with error handling.",
+  "frontend/src/main.tsx": "Application entry point that renders the App component wrapped in InternetIdentityProvider without duplicate QueryClientProvider.",
+  "frontend/index.html": "HTML entry point with proper DOCTYPE, meta tags, root div, noscript fallback message, and module script reference."
 }

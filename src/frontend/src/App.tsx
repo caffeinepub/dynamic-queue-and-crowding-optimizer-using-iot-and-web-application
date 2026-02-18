@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RouterProvider, createRouter, createRoute, createRootRoute } from '@tanstack/react-router';
+import { RouterProvider, createRouter, createRoute, createRootRoute, Outlet } from '@tanstack/react-router';
 import { DashboardPage } from './features/dashboard/DashboardPage';
 import { PhonePage } from './features/phone/PhonePage';
 import { Toaster } from '@/components/ui/sonner';
@@ -13,7 +13,7 @@ const queryClient = new QueryClient({
   },
 });
 
-// Root route
+// Root route with layout
 const rootRoute = createRootRoute({
   component: () => (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50">
@@ -38,7 +38,7 @@ const rootRoute = createRootRoute({
           </div>
         </div>
       </nav>
-      <div id="router-outlet" />
+      <Outlet />
       <Toaster />
     </div>
   ),

@@ -1,62 +1,107 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Add automated contact import to phone",
+  "title": "Fix blank page issue - no content displaying",
   "requirements": [
     {
-      "id": "REQ-2",
-      "summary": "Add frontend button to trigger automated contact import",
+      "id": "REQ-1",
+      "summary": "Investigate and fix blank page rendering issues preventing content from displaying",
       "acceptanceCriteria": [
-        "UI includes a clearly labeled button or control to import contacts automatically",
-        "Button triggers the backend function to populate contacts",
-        "User receives feedback when the import completes successfully"
+        "Application displays expected content on all pages (Dashboard and Phone)",
+        "No blank pages are shown to users",
+        "Console contains no critical rendering errors",
+        "All text and UI elements are visible"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/features/phone/PhonePage.tsx",
-          "operation": "create",
-          "description": "Create phone interface page component with an 'Import Contacts' button that calls the populateSampleContacts backend capability and displays success feedback using toast notifications"
-        },
-        {
-          "path": "frontend/src/features/phone/hooks/useContacts.ts",
-          "operation": "create",
-          "description": "Create React Query hook that fetches contacts and provides a mutation function to trigger populateSampleContacts from the backend actor"
-        },
-        {
-          "path": "frontend/src/features/phone/services/contactsApi.ts",
-          "operation": "create",
-          "description": "Create API service functions for calling populateSampleContacts backend capability"
-        },
-        {
           "path": "frontend/src/App.tsx",
           "operation": "modify",
-          "description": "Add routing to include PhonePage and navigation link to access the phone interface from the main app"
+          "description": "Add error boundary to catch and display React rendering errors. Add console logging for route initialization and component mounting to identify where rendering fails. Verify RouterProvider and QueryClientProvider are properly configured."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Add error boundary wrapper around the entire application. Add console logging to verify providers initialize correctly. Check that root element mounting succeeds and log any initialization errors."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Verify the root div exists and has proper structure. Add a noscript fallback message. Ensure no inline styles or meta tags interfere with content visibility."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Fix Dashboard page to display IoT sensor metrics, location cards, and data table correctly",
+      "acceptanceCriteria": [
+        "Dashboard header and title are visible",
+        "Metric cards show 'Total Locations', 'Total People Waiting', and 'Most Crowded' labels with values",
+        "Location cards display location names, queue counts, crowd status badges, and timestamps",
+        "Data table renders with visible column headers and row data"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/dashboard/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add error handling for sensor data loading failures. Add fallback content when sensors array is empty or undefined. Verify all text elements have proper color classes that contrast with backgrounds. Add console logging to track data flow and rendering states. Ensure loading states display properly before data arrives."
+        },
+        {
+          "path": "frontend/src/features/dashboard/components/CrowdStatusBadge.tsx",
+          "operation": "modify",
+          "description": "Verify text color classes provide sufficient contrast in both light and dark modes. Ensure badge text is not hidden by opacity or positioning issues. Add fallback styling if Tailwind classes fail to apply."
+        },
+        {
+          "path": "frontend/src/features/dashboard/hooks/useSensors.ts",
+          "operation": "modify",
+          "description": "Add detailed error logging for backend fetch failures. Ensure the hook returns proper loading and error states. Add retry logic with exponential backoff if initial fetch fails. Log successful data retrieval for debugging."
         }
       ]
     },
     {
       "id": "REQ-3",
-      "summary": "Display imported contacts in the phone interface after automated population",
+      "summary": "Fix Phone page to display contact list with visible names, numbers, and UI elements",
       "acceptanceCriteria": [
-        "Imported contacts appear in the phone's contact list",
-        "Contact list updates automatically after import completes",
-        "Each contact displays with proper formatting"
+        "Phone page header and 'Import Contacts' button are visible",
+        "Contact cards show avatar, name, and phone number text",
+        "Empty state message displays when no contacts exist",
+        "All text is readable with proper contrast"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/features/phone/components/ContactList.tsx",
-          "operation": "create",
-          "description": "Create component that displays a list of contacts with proper formatting showing fullName, phoneNumber, and isFavorite status, automatically updating when contact data changes"
+          "path": "frontend/src/features/phone/PhonePage.tsx",
+          "operation": "modify",
+          "description": "Add error boundary for contact loading failures. Verify empty state renders when contacts array is empty. Ensure all text elements use color classes with proper contrast. Add console logging for contacts data state and rendering lifecycle. Check that loading spinner displays properly before data arrives."
         },
         {
           "path": "frontend/src/features/phone/components/ContactCard.tsx",
-          "operation": "create",
-          "description": "Create reusable card component to display individual contact information with name, phone number, and favorite indicator icon"
+          "operation": "modify",
+          "description": "Verify all text elements (name, phone number) have proper text color classes. Ensure avatar initials are visible with correct background and text colors. Check that no CSS properties hide text content. Add fallback styling for missing Tailwind classes."
         },
         {
-          "path": "frontend/src/features/phone/PhonePage.tsx",
+          "path": "frontend/src/features/phone/components/ContactList.tsx",
           "operation": "modify",
-          "description": "Integrate ContactList component to render imported contacts below the import button, showing loading and empty states appropriately"
+          "description": "Add error handling for empty or malformed contacts data. Verify the component renders correctly when contacts array is undefined or empty. Add console logging to track sorting and rendering behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Audit and fix CSS issues causing text visibility problems",
+      "acceptanceCriteria": [
+        "Text colors have sufficient contrast against backgrounds in both light and dark modes",
+        "No elements have opacity: 0 or display: none unintentionally",
+        "Text is not positioned off-screen or hidden behind other elements"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Audit all CSS custom properties for text colors to ensure proper contrast ratios in both light and dark modes. Check that foreground and background color combinations meet WCAG AA standards. Verify no global styles set opacity: 0 or visibility: hidden on text elements. Add explicit text color definitions if Tailwind defaults are insufficient."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Verify custom color definitions provide adequate contrast for text visibility. Ensure foreground color variables are properly defined for both light and dark modes. Check that default text color configuration doesn't conflict with component-specific colors. Add safelist entries if critical utility classes are being purged."
         }
       ]
     }

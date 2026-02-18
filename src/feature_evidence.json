@@ -2,13 +2,11 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-add-frontend-button-or-interface-element-to-trigger-automated-contact-import",
-      "featureTitle": "Add frontend button or interface element to trigger automated contact import",
+      "featureId": "feature-investigate-and-fix-the-blank-page-issue-where-no-text-or-content-is-visible-to-users-check-for-rendering-errors-missing-data-console-errors-or-styling-issues-that-prevent-content-from-displaying",
+      "featureTitle": "Investigate and fix the blank page issue where no text or content is visible to users. Check for rendering errors, missing data, console errors, or styling issues that prevent content from displaying.",
       "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/features/phone/PhonePage.tsx",
-        "frontend/src/features/phone/hooks/useContacts.ts",
-        "frontend/src/features/phone/services/contactsApi.ts"
+        "frontend/index.html",
+        "frontend/src/App.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -18,27 +16,7 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-2"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-display-imported-contacts-in-the-phone-interface-after-automated-population",
-      "featureTitle": "Display imported contacts in the phone interface after automated population",
-      "files": [
-        "frontend/src/features/phone/PhonePage.tsx",
-        "frontend/src/features/phone/components/ContactCard.tsx",
-        "frontend/src/features/phone/components/ContactList.tsx"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-3"
+        "REQ-1"
       ],
       "confidence": "high"
     }
