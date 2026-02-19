@@ -1,8 +1,4 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RouterProvider, createRouter, createRoute, createRootRoute, Outlet } from '@tanstack/react-router';
-import { DashboardPage } from './features/dashboard/DashboardPage';
-import { PhonePage } from './features/phone/PhonePage';
-import { Toaster } from '@/components/ui/sonner';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -13,65 +9,43 @@ const queryClient = new QueryClient({
   },
 });
 
-// Root route with layout
-const rootRoute = createRootRoute({
-  component: () => (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50">
-      <nav className="bg-white/80 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-3">
-          <div className="flex items-center gap-6">
-            <h1 className="text-xl font-bold text-primary">IoT Dashboard</h1>
-            <div className="flex gap-4">
-              <a
-                href="/"
-                className="text-sm font-medium text-slate-600 hover:text-primary transition-colors"
-              >
-                Dashboard
-              </a>
-              <a
-                href="/phone"
-                className="text-sm font-medium text-slate-600 hover:text-primary transition-colors"
-              >
-                Phone
-              </a>
-            </div>
-          </div>
-        </div>
-      </nav>
-      <Outlet />
-      <Toaster />
-    </div>
-  ),
-});
-
-// Dashboard route
-const dashboardRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/',
-  component: DashboardPage,
-});
-
-// Phone route
-const phoneRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/phone',
-  component: PhonePage,
-});
-
-const routeTree = rootRoute.addChildren([dashboardRoute, phoneRoute]);
-
-const router = createRouter({ routeTree });
-
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: typeof router;
-  }
-}
-
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <div className="min-h-screen bg-background">
+        <header className="border-b">
+          <div className="container mx-auto px-4 py-6">
+            <h1 className="text-2xl font-bold">Welcome to Caffeine</h1>
+          </div>
+        </header>
+        
+        <main className="container mx-auto px-4 py-8">
+          <div className="max-w-2xl mx-auto text-center space-y-6">
+            <h2 className="text-3xl font-bold">Your App Starts Here</h2>
+            <p className="text-muted-foreground text-lg">
+              This is a minimal starter template. Start building your application by modifying the App.tsx file.
+            </p>
+          </div>
+        </main>
+
+        <footer className="border-t mt-auto">
+          <div className="container mx-auto px-4 py-6 text-center text-sm text-muted-foreground">
+            <p>
+              © {new Date().getFullYear()} · Built with ❤️ using{' '}
+              <a
+                href={`https://caffeine.ai/?utm_source=Caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(
+                  typeof window !== 'undefined' ? window.location.hostname : 'unknown-app'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                caffeine.ai
+              </a>
+            </p>
+          </div>
+        </footer>
+      </div>
     </QueryClientProvider>
   );
 }

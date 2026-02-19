@@ -2,11 +2,30 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-investigate-and-fix-the-blank-page-issue-where-no-text-or-content-is-visible-to-users-check-for-rendering-errors-missing-data-console-errors-or-styling-issues-that-prevent-content-from-displaying",
-      "featureTitle": "Investigate and fix the blank page issue where no text or content is visible to users. Check for rendering errors, missing data, console errors, or styling issues that prevent content from displaying.",
+      "featureId": "feature-revert-the-entire-application-codebase-to-the-state-it-was-in-at-version-1-undoing-all-changes-made-in-subsequent-versions",
+      "featureTitle": "Revert the entire application codebase to the state it was in at Version 1, undoing all changes made in subsequent versions",
       "files": [
+        "frontend/README.md",
+        "frontend/docs/esp32/dual_ir_entry_exit_counter.ino",
         "frontend/index.html",
-        "frontend/src/App.tsx"
+        "frontend/src/App.tsx",
+        "frontend/src/features/dashboard/DashboardPage.tsx",
+        "frontend/src/features/dashboard/components/CrowdStatusBadge.tsx",
+        "frontend/src/features/dashboard/components/ESP32SetupHelp.tsx",
+        "frontend/src/features/dashboard/hooks/useSensors.ts",
+        "frontend/src/features/dashboard/services/sensorsApi.ts",
+        "frontend/src/features/dashboard/utils/formatters.ts",
+        "frontend/src/features/dashboard/utils/metrics.ts",
+        "frontend/src/features/phone/PhonePage.tsx",
+        "frontend/src/features/phone/components/ContactCard.tsx",
+        "frontend/src/features/phone/components/ContactList.tsx",
+        "frontend/src/features/phone/hooks/useContacts.ts",
+        "frontend/src/features/phone/services/contactsApi.ts",
+        "frontend/src/features/simulator/SensorSimulatorPanel.tsx",
+        "frontend/src/features/simulator/hooks/useSensorSimulation.ts",
+        "frontend/src/features/simulator/services/simulatorApi.ts",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
       ],
       "components": [
         "core-infrastructure@1.0.2",

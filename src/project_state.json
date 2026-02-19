@@ -3,47 +3,20 @@
   "projectStateVersion": 3,
   "summary": "New project",
   "architectural_notes": [],
-  "known_issues": [
-    "Blank page displayed with no text visible to user"
-  ],
-  "isFixRequest": true,
+  "known_issues": [],
+  "isFixRequest": false,
   "existing_features": [
     {
-      "id": "feature-investigate-and-fix-the-blank-page-issue-where-no-text-or-content-is-visible-to-users-check-for-rendering-errors-missing-data-console-errors-or-styling-issues-that-prevent-content-from-displaying",
-      "title": "Investigate and fix the blank page issue where no text or content is visible to users. Check for rendering errors, missing data, console errors, or styling issues that prevent content from displaying.",
+      "id": "feature-revert-the-entire-application-codebase-to-the-state-it-was-in-at-version-1-undoing-all-changes-made-in-subsequent-versions",
+      "title": "Revert the entire application codebase to the state it was in at Version 1, undoing all changes made in subsequent versions",
       "reqIds": [
         "REQ-1"
       ],
       "version": 1
     }
   ],
-  "new_feature_requests": [
-    {
-      "id": "AR-2",
-      "summary": "Ensure the Dashboard page displays the IoT sensor metrics, location cards, and data table correctly with visible text labels and values.",
-      "reqIds": [
-        "REQ-2"
-      ],
-      "status": "pending"
-    },
-    {
-      "id": "AR-3",
-      "summary": "Verify the Phone page displays the contact list with visible contact names, phone numbers, and all UI elements after importing sample contacts.",
-      "reqIds": [
-        "REQ-3"
-      ],
-      "status": "pending"
-    },
-    {
-      "id": "AR-4",
-      "summary": "Check for any CSS issues that might be hiding text, such as text color matching background color, zero opacity, or incorrect z-index layering.",
-      "reqIds": [
-        "REQ-4"
-      ],
-      "status": "pending"
-    }
-  ],
-  "projectName": "Fix blank page issue - no content displaying",
+  "new_feature_requests": [],
+  "projectName": "Restore application to Version 1",
   "clarification_mode": "instant",
   "clarification_rounds": 0
 }

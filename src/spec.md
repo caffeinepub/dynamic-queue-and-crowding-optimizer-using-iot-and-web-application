@@ -1,13 +1,12 @@
 # Specification
 
 ## Summary
-**Goal:** Fix blank page issue preventing content from displaying in the IoT sensor monitoring application.
+**Goal:** Restore the application to its original Version 1 state.
 
 **Planned changes:**
-- Investigate and resolve rendering errors causing blank pages
-- Fix CSS issues that may be hiding text (color contrast, opacity, z-index)
-- Ensure Dashboard page displays sensor metrics, location cards, and data table with visible text
-- Verify Phone page shows contact list with visible names and phone numbers
-- Check for console errors and styling problems preventing content visibility
+- Revert all backend code to Version 1 implementation
+- Revert all frontend code to Version 1 implementation
+- Remove any features and functionality added after Version 1
+- Restore all original Version 1 features
 
-**User-visible outcome:** All pages display their intended content correctly. Dashboard shows IoT sensor data, metrics, and location information. Phone page displays the contact list with readable text. No more blank pages.
+**User-visible outcome:** The application will function exactly as it did in Version 1, with all subsequent changes undone.
